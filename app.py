@@ -43,18 +43,8 @@ if st.button("Prediksi", type="primary", width="stretch"):
     harga = float(MODEL.predict([[luas, kamar, kamar_mandi, usia, jarak]])[0][0])
     st.success(f"Estimasi harga: **Rp {harga:,.0f} juta**".replace(",", "."))
 
-m1, m2 = st.columns(2)
-m1.metric("R²", f"{R2:.4f}")
-m2.metric("RMSE (juta)", f"{RMSE:.2f}")
-m1.metric("MAE (juta)", f"{MAE:.2f}")
-m2.metric("MSE", f"{MSE:.2f}")
 
 st.write("Koefisien hasil training")
 st.dataframe(NB["koef"], hide_index=True, width="stretch")
 st.write(f"Intercept: **{NB['regresi'].intercept_[0]:.4f}**")
 
-st.write("Actual vs Predicted (data uji)")
-st.scatter_chart(
-    pd.DataFrame({"harga aktual (juta)": y_test.flatten(), "harga prediksi (juta)": y_est.flatten()}),
-    x="harga aktual (juta)", y="harga prediksi (juta)",
-)
