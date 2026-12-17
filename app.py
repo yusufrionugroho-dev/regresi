@@ -43,8 +43,3 @@ if st.button("Prediksi", type="primary", width="stretch"):
     harga = float(MODEL.predict([[luas, kamar, kamar_mandi, usia, jarak]])[0][0])
     st.success(f"Estimasi harga: **Rp {harga:,.0f} juta**".replace(",", "."))
 
-
-st.write("Koefisien hasil training")
-st.dataframe(NB["koef"], hide_index=True, width="stretch")
-st.write(f"Intercept: **{NB['regresi'].intercept_[0]:.4f}**")
-
